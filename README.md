@@ -53,6 +53,22 @@ py -3 -m venv .venv
 Then open the same browser address shown above. These commands do not require
 activating the virtual environment or changing PowerShell's execution policy.
 
+## Python libraries prepared for later steps
+
+The project environment now includes these libraries. Their installation does
+not implement authentication, authorization, or database access.
+
+| Library | Planned use |
+| --- | --- |
+| Flask | Routes and HTML templates. |
+| Flask-Login | Standard login-session management. |
+| psycopg | PostgreSQL access with parameterized queries. |
+| argon2-cffi | Password hashing and verification. |
+| python-dotenv | Load local environment settings when we add configuration. |
+
+Keep actual database passwords and session secrets out of source files and Git.
+The database and role design are still to be completed and tested.
+
 ## What happens when you open the page
 
 1. Your browser sends a GET request to `/` on the Flask server.
