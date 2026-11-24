@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | IT Ticket System</title>
+    <!-- url_for generates the URL for a file in the static folder. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-primary" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">IT Help Desk</a>
+        <a class="nav-link text-white" href="{{ url_for('index') }}" aria-current="page">Home</a>
+      </div>
+    </nav>
+
+    <main class="container py-5" id="main-content">
+      <!-- Child templates put their own page content inside this block. -->
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="container py-4 text-secondary small">
+      IT Ticket System
+    </footer>
+  </body>
+</html>

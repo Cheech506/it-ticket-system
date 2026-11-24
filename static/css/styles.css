@@ -1,0 +1,23 @@
+/* Keep our small appearance changes separate from Bootstrap. */
+body {
+  margin: 0;
+  background: #f6f8fb;
+  color: #202a37;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  min-height: 65vh;
+}
+
+.ticket-section {
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #d9e0e8;
+  border-radius: 0.5rem;
+}
+
+a:focus-visible {
+  outline: 3px solid #f9c74f;
+  outline-offset: 4px;
+}

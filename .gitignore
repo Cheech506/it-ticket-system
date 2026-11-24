@@ -1,0 +1,20 @@
+# Local Python environment and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Actual configuration and secrets must never enter Git.
+.env
+.env.*
+!.env.example
+instance/
+*.log
+
+# Local editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
