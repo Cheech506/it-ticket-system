@@ -1,0 +1,43 @@
+name: Database setup check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: ticket_setup
+          POSTGRES_DB: it_ticket_policy
+          POSTGRES_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U ticket_setup -d it_ticket_policy"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Get the project files
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Create the tables, accounts, sample data and permissions
+        env:
+          TEST_DB_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker cp database/. "$TEST_DB_CONTAINER":/tmp/ticket-sql
+          docker exec "$TEST_DB_CONTAINER" psql -X -U ticket_setup -d it_ticket_policy \
+            -v ON_ERROR_STOP=1 --single-transaction \
+            -f /tmp/ticket-sql/schema.sql \
+            -f /tmp/ticket-sql/roles.sql \
+            -f /tmp/ticket-sql/seed.sql \
+            -f /tmp/ticket-sql/permissions.sql \
+            -c '\dt'
